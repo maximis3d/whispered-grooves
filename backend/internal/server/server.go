@@ -1,12 +1,16 @@
 package server
 
-import "net/http"
+import (
+	"database/sql"
+	"net/http"
+)
 
 type Server struct {
 	mux *http.ServeMux
+	db  *sql.DB
 }
 
-func New() *Server {
+func New(db *sql.DB) *Server {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
@@ -14,7 +18,7 @@ func New() *Server {
 		w.Write([]byte("ok"))
 	})
 
-	return &Server{mux: mux}
+	return &Server{mux: mux, db: db}
 }
 
 func (s *Server) Start(addr string) error {
