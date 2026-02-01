@@ -6,7 +6,7 @@ type Server struct {
 	mux *http.ServeMux
 }
 
-func new() *Server {
+func New() *Server {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
@@ -17,6 +17,6 @@ func new() *Server {
 	return &Server{mux: mux}
 }
 
-func (s *Server) start(addr string) error {
+func (s *Server) Start(addr string) error {
 	return http.ListenAndServe(addr, s.mux)
 }
