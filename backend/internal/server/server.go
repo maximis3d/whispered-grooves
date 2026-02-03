@@ -15,7 +15,7 @@ func New(db *sql.DB) *Server {
 
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte("ok"))
+		w.Write([]byte("server is up and running, oh yeah!!!"))
 	})
 
 	return &Server{mux: mux, db: db}

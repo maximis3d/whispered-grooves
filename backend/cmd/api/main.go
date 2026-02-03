@@ -19,7 +19,7 @@ func main() {
 
 	defer dbConn.Close()
 
-	log.Printf("starting API (%s) on %s\n", cfg.Env, cfg.Port)
+	log.Printf("we are so connected baby! starting API (%s) on %s\n", cfg.Env, cfg.Port)
 
 	srv := server.New(dbConn)
 
